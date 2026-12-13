@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">امیرحسین بختیاری | تولیدکننده محتوا</title>
+    
+    <!-- فونت متن وزیرمتن + فونت شاخص لاله‌زار برای نام -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- آیکون‌ها -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* ================= پالت رنگی آبی و مشکی ================= */
+        :root {
+            --bg-black: #070a0f;
+            --bg-navy-dark: #0d131f;
+            --bg-card: #111827;
+            --bg-card-hover: #162033;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent-blue: #2563eb;
+            --accent-cyan: #38bdf8;
+            --border-color: rgba(56, 189, 248, 0.16);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-main);
+            line-height: 1.8;
+           background-image: linear-gradient(to bottom, rgba(7, 10, 15, 0.55) 0%, rgba(10, 16, 28, 0.72) 65%, rgba(7, 10, 15, 0.92) 100%), 
+                  url('https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center top;
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        body.lang-en {
+            font-family: 'Plus Jakarta Sans', 'Vazirmatn', sans-serif;
+        }
+
+        /* ================= انیمیشن تکرارشونده هنگام اسکرول به بالا و پایین ================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px) scale(0.97);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            transition-delay: var(--delay, 0ms);
+            will-change: opacity, transform;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* ================= بخش اول: معرفی اولیه و عکس پروفایل ================= */
+        .hero {
+            min-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #ffffff;
+            padding: 4rem 1.5rem 2rem;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .hero-header-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        /* انیمیشن ورود نرم و چرخشی ظریف برای عکس پروفایل گرد کنار اسم */
+        .profile-avatar {
+            width: 155px;
+            height: 155px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 20%;
+            border: 3px solid var(--accent-cyan);
+            box-shadow: 0 0 35px rgba(56, 189, 248, 0.35), 0 10px 25px rgba(0, 0, 0, 0.8);
+            background-color: #14181f;
+            opacity: 0;
+            transform: scale(0.75) rotate(-6deg);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+
+        .hero.is-visible .profile-avatar {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+        }
+
+        .hero.is-visible .profile-avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 45px rgba(56, 189, 248, 0.55);
+        }
+
+        .hero-titles {
+            text-align: right;
+            opacity: 0;
+            transform: translateX(-24px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+        }
+
+        body.lang-en .hero-titles {
+            text-align: left;
+            transform: translateX(24px);
+        }
+
+        .hero.is-visible .hero-titles {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .hero h1 {
+            font-family: 'Lalezar', 'Vazirmatn', sans-serif;
+            font-size: clamp(2.9rem, 6.2vw, 4.5rem);
+            font-weight: 400;
+            letter-spacing: 0.6px;
+            line-height: 1.2;
+            margin-bottom: 0.4rem;
+            color: #ffffff;
+            text-shadow: 0 6px 28px rgba(0, 0, 0, 0.85);
+        }
+
+        body.lang-en .hero h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: var(--accent-cyan);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .hero p {
+            font-size: clamp(0.88rem, 1.45vw, 1.12rem);
+            color: rgba(243, 244, 246, 0.95);
+            max-width: 100%;
+            white-space: nowrap;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.8s ease 0.28s, transform 0.8s ease 0.28s;
+        }
+
+        .hero.is-visible p {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 54px;
+            height: 54px;
+            border: 2px solid rgba(56, 189, 248, 0.45);
+            border-radius: 50%;
+            color: var(--accent-cyan);
+            text-decoration: none;
+            font-size: 1.15rem;
+            transition: all 0.3s ease;
+            background: rgba(13, 19, 31, 0.65);
+        }
+
+        .scroll-btn:hover {
+            border-color: var(--accent-cyan);
+            background: var(--accent-cyan);
+            color: var(--bg-black);
+            transform: translateY(4px);
+        }
+
+        /* ================= کانتینر اصلی صفحه ================= */
+        .wrapper {
+            max-width: 1180px;
+            margin: 0 auto 4rem;
+            padding: 0 1.2rem;
+        }
+
+        /* نوار منو + دکمه تغییر زبان در گوشه سمت راست */
+        .navbar {
+            background: rgba(13, 19, 31, 0.92);
+            backdrop-filter: blur(14px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1.2rem;
+            border: 1px solid var(--border-color);
+            border-bottom: none;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 1.1rem 1.3rem;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: var(--accent-blue);
+            color: #ffffff;
+        }
+
+        .lang-switch-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.55rem 1.1rem;
+            border-radius: 8px;
+            border: 1.5px solid var(--accent-cyan);
+            background: rgba(37, 99, 235, 0.2);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .lang-switch-btn:hover {
+            background: var(--accent-cyan);
+            color: var(--bg-black);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35);
+        }
+
+        /* بدنه اصلی سایت */
+        .main-content {
+            background-color: var(--bg-navy-dark);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.85rem;
+            color: var(--accent-cyan);
+            border-top: 1px solid rgba(56, 189, 248, 0.35);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.35);
+            padding: 0.2rem 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 0.6rem;
+        }
+
+        /* ================= ۱. بخش حوزه‌های تخصصی ================= */
+        .expertise-section {
+            padding: 4.5rem 3.5rem;
+            background-color: var(--bg-navy-dark);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            max-width: 1060px;
+            margin: 0 auto;
+        }
+
+        .expertise-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.3rem 1.8rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .expertise-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--accent-cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.2);
+        }
+
+        .expertise-circle-img {
+            width: 92px;
+            height: 92px;
+            border-radius: 50%;
+            margin: 0 auto 1.3rem;
+            overflow: hidden;
+            border: 2px solid var(--accent-cyan);
+            background: rgba(37, 99, 235, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+        }
+
+        .expertise-circle-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .expertise-icon-fallback {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            color: var(--accent-cyan);
+            font-size: 2.1rem;
+        }
+
+        .expertise-card h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+            color: #ffffff;
+        }
+
+        .expertise-card p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            line-height: 1.75;
+        }
+
+        /* ================= ۲. بخش سوابق کاری ================= */
+        .clients-section {
+            padding: 4.5rem 2.5rem;
+            background-color: #090e17;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+            gap: 1.6rem;
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .client-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 2.1rem 1.3rem 1.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 1.4rem;
+            transition: all 0.3s ease;
+        }
+
+        .client-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--accent-cyan);
+            transform: translateY(-6px);
+            box-shadow: 0 18px 38px rgba(37, 99, 235, 0.25);
+        }
+
+        .client-logo-box {
+            width: 165px;
+            height: 165px;
+            border-radius: 22px;
+            background: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+            transition: transform 0.3s ease;
+        }
+
+        .client-card:hover .client-logo-box {
+            transform: scale(1.06);
+        }
+
+        .client-logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .client-logo-fallback {
+            width: 100%;
+            height: 100%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+            color: var(--accent-blue);
+            font-size: 3.8rem;
+            border-radius: 14px;
+        }
+
+        .client-name {
+            font-weight: 800;
+            font-size: 1.08rem;
+            color: #ffffff;
+            line-height: 1.55;
+        }
+
+        /* ================= ۳. بخش تک‌موردی نمونه‌کار ================= */
+        .portfolio-section {
+            padding: 4.5rem 3rem;
+            background-color: var(--bg-navy-dark);
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .single-portfolio-card {
+            max-width: 780px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 2.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .single-portfolio-card:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 16px 38px rgba(37, 99, 235, 0.22);
+        }
+
+        .single-portfolio-card h3 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 1.4rem;
+        }
+
+        .single-portfolio-card img {
+            width: 100%;
+            max-height: 430px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 1.8rem;
+            border: 1px solid var(--border-color);
+            display: block;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.85rem 2.2rem;
+            border: 2px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            background: transparent;
+            border-radius: 8px;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-blue);
+            border-color: var(--accent-blue);
+            color: #ffffff;
+        }
+
+        /* ================= ۴. بخش ارتباط با ما ================= */
+        .footer-contact {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background-color: #080c14;
+            color: var(--text-muted);
+        }
+
+        .contact-form-box {
+            padding: 3.5rem;
+        }
+
+        html[dir="rtl"] .contact-form-box {
+            border-left: 1px solid var(--border-color);
+        }
+
+        html[dir="ltr"] .contact-form-box {
+            border-right: 1px solid var(--border-color);
+        }
+
+        .contact-form-box h3 {
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: var(--text-main);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: 0.2s;
+            border-radius: 8px;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--accent-cyan);
+        }
+
+        .contact-info-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-row {
+            padding: 1.8rem 2.8rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-row h4 {
+            min-width: 115px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+        }
+
+        .info-row a, .info-row span {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.96rem;
+            word-break: break-word;
+        }
+
+        .info-row a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .social-links-list {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .social-links-list a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.9rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            transition: 0.25s;
+        }
+
+        .social-links-list a:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        .copyright {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.45);
+            font-size: 0.85rem;
+            padding: 2rem 1rem 3rem;
+        }
+
+        @media (max-width: 850px) {
+            .hero p {
+                white-space: normal;
+                font-size: 0.95rem;
+            }
+            .hero-header-box {
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+            .hero-titles, body.lang-en .hero-titles {
+                text-align: center;
+            }
+            .clients-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            .client-logo-box {
+                width: 130px;
+                height: 130px;
+            }
+            .footer-contact {
+                grid-template-columns: 1fr;
+            }
+            .clients-section, .expertise-section, .portfolio-section {
+                padding: 3rem 1.2rem;
+            }
+            .single-portfolio-card {
+                padding: 1.4rem;
+            }
+            .contact-form-box {
+                border-left: none !important;
+                border-right: none !important;
+                border-bottom: 1px solid var(--border-color);
+                padding: 2.5rem 1.5rem;
+            }
+            .info-row {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== بخش معرفی بالای صفحه ==================== -->
+    <header class="hero reveal">
+        <div class="hero-header-box">
+            <img src="images/profile.jpg" alt="Amirhossein Bakhtiyari" class="profile-avatar">
+            
+            <div class="hero-titles">
+                <h1 data-fa="امیرحسین بختیاری" data-en="Amirhossein Bakhtiyari">امیرحسین بختیاری</h1>
+                <div class="subtitle" data-fa="تولیدکننده محتوا" data-en="Content Creator">تولیدکننده محتوا</div>
+            </div>
+        </div>
+
+        <p data-fa="تولیدکننده محتوای ویدیویی و بصری با تمرکز بر روایت‌گری خلاقانه، تدوین حرفه‌ای و ساخت تیزرهای اثرگذار"
+           data-en="Video & visual content creator focused on creative storytelling, professional editing, and impactful teasers">
+            تولیدکننده محتوای ویدیویی و بصری با تمرکز بر روایت‌گری خلاقانه، تدوین حرفه‌ای و ساخت تیزرهای اثرگذار
+        </p>
+
+        <a href="#main" class="scroll-btn" title="Scroll to resume">
+            <i class="fas fa-arrow-down"></i>
+        </a>
+    </header>
+
+    <!-- ==================== کانتینر اصلی سایت ==================== -->
+    <div class="wrapper" id="main">
+        
+        <!-- نوار منو + دکمه تغییر زبان در گوشه سمت راست -->
+        <nav class="navbar reveal">
+            <ul class="nav-links">
+                <li><a href="#expertise" class="active" data-fa="حوزه‌های تخصصی" data-en="Expertise">حوزه‌های تخصصی</a></li>
+                <li><a href="#clients" data-fa="سوابق کاری" data-en="Experience">سوابق کاری</a></li>
+                <li><a href="#portfolio" data-fa="نمونه‌کار" data-en="Portfolio">نمونه‌کار</a></li>
+                <li><a href="#contact" data-fa="ارتباط با ما" data-en="Contact">ارتباط با ما</a></li>
+            </ul>
+
+            <button type="button" class="lang-switch-btn" id="lang-toggle" aria-label="Switch language">
+                <i class="fas fa-globe"></i>
+                <span id="lang-label">English (EN)</span>
+            </button>
+        </nav>
+
+        <main class="main-content">
+
+            <!-- ==================== ۱. بخش حوزه‌های تخصصی ==================== -->
+            <section class="expertise-section" id="expertise">
+                <div class="section-header reveal">
+                    <span class="badge" data-fa="مهارت‌ها و خدمات" data-en="Skills & Services">مهارت‌ها و خدمات</span>
+                    <h2 data-fa="حوزه‌های تخصصی" data-en="Areas of Expertise">حوزه‌های تخصصی</h2>
+                </div>
+
+                <div class="expertise-grid">
+                    <!-- کارت ۱: تدوین حرفه‌ای و ساخت تیزر -->
+                    <div class="expertise-card reveal">
+                        <div class="expertise-circle-img">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlTiedOm9dFqeqJD5FI5ijABxfpq2sY1sEjZclNFUqxq-LzBTc0gR7ut8&s=10"
+                                 alt="Video Editing"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="expertise-icon-fallback"><i class="fas fa-film"></i></div>
+                        </div>
+                        <h3 data-fa="تدوین حرفه‌ای و ساخت تیزر" data-en="Video Editing & Teasers">تدوین حرفه‌ای و ساخت تیزر</h3>
+                        <p data-fa="تدوین داستانی، تیزرهای تبلیغاتی و سازمانی، اصلاح رنگ و صداگذاری استاندارد با Premiere Pro."
+                           data-en="Narrative editing, commercial and organizational teasers, color grading, and sound design in Premiere Pro.">
+                            تدوین داستانی، تیزرهای تبلیغاتی و سازمانی، اصلاح رنگ و صداگذاری استاندارد با Premiere Pro
+                        </p>
+                    </div>
+
+                    <!-- کارت ۲: شبکه‌های اجتماعی -->
+                    <div class="expertise-card reveal">
+                        <div class="expertise-circle-img">
+                            <img src="https://www.iranmodir.com/wp-content/uploads/2019/09/Social-Network-Marketing3.jpg"
+                                 alt="Social Media Content"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="expertise-icon-fallback"><i class="fas fa-share-nodes"></i></div>
+                        </div>
+                        <h3 data-fa="محتوای شبکه‌های اجتماعی" data-en="Social Media Content">محتوای شبکه‌های اجتماعی</h3>
+                        <p data-fa="طراحی هوک‌های بصری و متنی جذاب، تولید ویدیوهای کوتاه و پویا با تمرکز بر افزایش تعامل مخاطب."
+                           data-en="Engaging visual and copy hooks, short-form dynamic videos designed to maximize audience engagement.">
+                            طراحی هوک‌های بصری و متنی جذاب، تولید ویدیوهای کوتاه و پویا با تمرکز بر افزایش تعامل مخاطب
+                        </p>
+                    </div>
+
+                    <!-- کارت ۳: هوش مصنوعی AI -->
+                    <div class="expertise-card reveal">
+                        <div class="expertise-circle-img">
+                            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=400&q=80"
+                                 alt="AI Content Creation"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="expertise-icon-fallback"><i class="fas fa-robot"></i></div>
+                        </div>
+                        <h3 data-fa="تولید با هوش مصنوعی (AI)" data-en="AI Content Creation">تولید با هوش مصنوعی (AI)</h3>
+                        <p data-fa="ایده‌پردازی، سناریونویسی و بهره‌گیری از ابزارهای هوش مصنوعی برای خلق تصاویر، انیمیشن‌ها و افکت‌های بصری."
+                           data-en="Ideation, scriptwriting, and AI tools to craft visuals, animations, and creative motion effects.">
+                            ایده‌پردازی، سناریونویسی و بهره‌گیری از ابزارهای هوش مصنوعی برای خلق تصاویر، انیمیشن‌ها و افکت‌های بصری
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== ۲. بخش سوابق کاری ==================== -->
+            <section class="clients-section" id="clients">
+                <div class="section-header reveal">
+                    <span class="badge" data-fa="کارنامه و اعتبار حرفه‌ای" data-en="Track Record">کارنامه و اعتبار حرفه‌ای</span>
+                    <h2 data-fa="سوابق کاری" data-en="Work Experience">سوابق کاری</h2>
+                </div>
+                
+                <div class="clients-grid">
+                    
+                    <div class="client-card reveal">
+                        <div class="client-logo-box">
+                            <img src="images/logos/isti.png" alt="Vice Presidency for Science and Technology" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="client-logo-fallback"><i class="fas fa-atom"></i></div>
+                        </div>
+                        <span class="client-name" data-fa="معاونت علمی ریاست جمهوری" data-en="Vice Presidency for Science & Technology">معاونت علمی ریاست جمهوری</span>
+                    </div>
+
+                    <div class="client-card reveal">
+                        <div class="client-logo-box">
+                            <img src="images/logos/miladtower.png" alt="Milad Tower Tehran" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="client-logo-fallback"><i class="fas fa-broadcast-tower"></i></div>
+                        </div>
+                        <span class="client-name" data-fa="شرکت برج میلاد تهران" data-en="Milad Tower Tehran Co.">شرکت برج میلاد تهران</span>
+                    </div>
+
+                    <div class="client-card reveal">
+                        <div class="client-logo-box">
+                            <img src="images/logos/ut.png" alt="University of Tehran" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="client-logo-fallback"><i class="fas fa-university"></i></div>
+                        </div>
+                        <span class="client-name" data-fa="دانشگاه تهران" data-en="University of Tehran">دانشگاه تهران</span>
+                    </div>
+
+                    <div class="client-card reveal">
+                        <div class="client-logo-box">
+                            <img src="images/logos/isu.png" alt="Imam Sadiq University" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="client-logo-fallback"><i class="fas fa-university"></i></div>
+                        </div>
+                        <span class="client-name" data-fa="دانشگاه امام صادق (ع)" data-en="Imam Sadiq University">دانشگاه امام صادق (ع)</span>
+                    </div>
+
+                    <div class="client-card reveal">
+                        <div class="client-logo-box">
+                            <img src="images/logos/majma.png" alt="Public Participation Assembly" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="client-logo-fallback"><i class="fas fa-people-group"></i></div>
+                        </div>
+                        <span class="client-name" data-fa="مجمع مشارکت‌های مردمی" data-en="Public Participation Assembly">مجمع مشارکت‌های مردمی</span>
+                    </div>
+
+                    <div class="client-card reveal">
+                        <div class="client-logo-box">
+                            <img src="images/logos/shora.png" alt="Islamic City Council of Tehran" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="client-logo-fallback"><i class="fas fa-building-columns"></i></div>
+                        </div>
+                        <span class="client-name" data-fa="شورای اسلامی شهر تهران" data-en="Islamic City Council of Tehran">شورای اسلامی شهر تهران</span>
+                    </div>
+
+                    <div class="client-card reveal">
+                        <div class="client-logo-box">
+                            <img src="images/logos/tehran-mun.png" alt="Tehran Municipality" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="client-logo-fallback"><i class="fas fa-city"></i></div>
+                        </div>
+                        <span class="client-name" data-fa="شهرداری تهران" data-en="Tehran Municipality">شهرداری تهران</span>
+                    </div>
+
+                    <div class="client-card reveal">
+                        <div class="client-logo-box">
+                            <img src="images/logos/khamenei-ir.png" alt="Preservation & Publication Office" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="client-logo-fallback"><i class="fas fa-book-open"></i></div>
+                        </div>
+                        <span class="client-name" data-fa="دفتر حفظ و نشر آثار رهبر شهید" data-en="Preservation & Publication Office">دفتر حفظ و نشر آثار رهبر شهید</span>
+                    </div>
+
+                    <div class="client-card reveal">
+                        <div class="client-logo-box">
+                            <img src="images/logos/karafarin.png" alt="Karafarin Bank" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="client-logo-fallback"><i class="fas fa-landmark"></i></div>
+                        </div>
+                        <span class="client-name" data-fa="بانک کارآفرین" data-en="Karafarin Bank">بانک کارآفرین</span>
+                    </div>
+
+                    <div class="client-card reveal">
+                        <div class="client-logo-box">
+                            <img src="images/logos/fire.png" alt="Tehran Fire Department" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="client-logo-fallback"><i class="fas fa-fire-extinguisher"></i></div>
+                        </div>
+                        <span class="client-name" data-fa="سازمان آتش‌نشانی" data-en="Fire & Safety Organization">سازمان آتش‌نشانی</span>
+                    </div>
+
+                    <div class="client-card reveal">
+                        <div class="client-logo-box">
+                            <img src="images/logos/beheshtzahra.png" alt="Behesht-e Zahra Organization" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="client-logo-fallback"><i class="fas fa-building"></i></div>
+                        </div>
+                        <span class="client-name" data-fa="سازمان بهشت زهرا (س)" data-en="Behesht-e Zahra Organization">سازمان بهشت زهرا (س)</span>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ==================== ۳. بخش نمونه‌کار ==================== -->
+            <section class="portfolio-section" id="portfolio">
+                <div class="section-header reveal">
+                    <span class="badge" data-fa="گزیده آثار" data-en="Selected Work">گزیده آثار</span>
+                    <h2 data-fa="نمونه‌کار" data-en="Portfolio">نمونه‌کار</h2>
+                </div>
+
+                <div class="single-portfolio-card reveal">
+                    <h3 data-fa="عنوان نمونه‌کار" data-en="Project Title">عنوان نمونه‌کار</h3>
+                    <img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?q=80&w=2000&auto=format&fit=crop" alt="Portfolio Item">
+                    <a href="#" target="_blank" class="btn" data-fa="مشاهده نمونه‌کار" data-en="View Project">مشاهده نمونه‌کار</a>
+                </div>
+            </section>
+
+            <!-- ==================== ۴. بخش ارتباط با ما ==================== -->
+            <footer class="footer-contact" id="contact">
+                <div class="contact-form-box reveal">
+                    <h3 data-fa="ارسال پیام مستقیم" data-en="Send a Direct Message">ارسال پیام مستقیم</h3>
+                    <form action="mailto:amirhosseinbakhtiyari2003@gmail.com" method="post" enctype="text/plain">
+                        <div class="form-group">
+                            <label for="name" data-fa="نام و نام خانوادگی" data-en="Full Name">نام و نام خانوادگی</label>
+                            <input type="text" id="name" name="name" placeholder="Your name..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-fa="ایمیل یا شماره تماس" data-en="Email or Phone">ایمیل یا شماره تماس</label>
+                            <input type="text" id="email" name="email" placeholder="example@gmail.com or 0912..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-fa="متن پیام" data-en="Message">متن پیام</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Write your message..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn" data-fa="ارسال پیام" data-en="Send Message">ارسال پیام</button>
+                    </form>
+                </div>
+
+                <div class="contact-info-box">
+                    <div class="info-row reveal">
+                        <h4 data-fa="موقعیت" data-en="Location">موقعیت</h4>
+                        <span data-fa="تهران سهرودی شمالی" data-en="North Sohrevardi, Tehran">تهران سهرودی شمالی</span>
+                    </div>
+                    <div class="info-row reveal">
+                        <h4 data-fa="شماره تماس" data-en="Phone">شماره تماس</h4>
+                        <a href="tel:+989124840492" dir="ltr">09124840492</a>
+                    </div>
+                    <div class="info-row reveal">
+                        <h4 data-fa="ایمیل" data-en="Email">ایمیل</h4>
+                        <a href="mailto:amirhosseinbakhtiyari2003@gmail.com">amirhosseinbakhtiyari2003@gmail.com</a>
+                    </div>
+                    <div class="info-row reveal">
+                        <h4 data-fa="شبکه‌های اجتماعی" data-en="Social Media">شبکه‌های اجتماعی</h4>
+                        <div class="social-links-list">
+                            <a href="#" target="_blank" title="Instagram"><i class="fab fa-instagram"></i> <span data-fa="اینستاگرام" data-en="Instagram">اینستاگرام</span></a>
+                            <a href="#" target="_blank" title="Telegram"><i class="fab fa-telegram"></i> <span data-fa="تلگرام" data-en="Telegram">تلگرام</span></a>
+                            <a href="#" target="_blank" title="Bale"><i class="fas fa-comment-dots"></i> <span data-fa="بله" data-en="Bale">بله</span></a>
+                            <a href="#" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i> <span data-fa="لینکدین" data-en="LinkedIn">لینکدین</span></a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <div class="copyright reveal" data-fa="© تمامی حقوق محفوظ است | امیرحسین بختیاری" data-en="© All rights reserved | Amirhossein Bakhtiyari">
+        © تمامی حقوق محفوظ است | امیرحسین بختیاری
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // ۱. تاخیر پله‌ای برای کارت‌های داخل هر گرید
+            const grids = document.querySelectorAll('.expertise-grid, .clients-grid');
+            grids.forEach(grid => {
+                const cards = grid.querySelectorAll('.reveal');
+                cards.forEach((card, idx) => {
+                    card.style.setProperty('--delay', `${(idx % 4) * 70}ms`);
+                });
+            });
+
+            // ۲. انیمیشن تکرارشونده: هر بار که المان وارد کادر دید می‌شود انیمیشن اجرا و با خروج ریست می‌شود
+            const revealElements = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    } else {
+                        entry.target.classList.remove('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.08,
+                rootMargin: '0px 0px -20px 0px'
+            });
+
+            revealElements.forEach((el) => observer.observe(el));
+
+            // ۳. سوئیچ کامل زبان فارسی / انگلیسی
+            const langToggle = document.getElementById('lang-toggle');
+            const langLabel = document.getElementById('lang-label');
+            const pageTitle = document.getElementById('page-title');
+            let currentLang = 'fa';
+
+            function applyLanguage(lang) {
+                currentLang = lang;
+                const isEn = lang === 'en';
+
+                document.documentElement.lang = lang;
+                document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+                document.body.classList.toggle('lang-en', isEn);
+
+                pageTitle.textContent = isEn
+                    ? 'Amirhossein Bakhtiyari | Content Creator'
+                    : 'امیرحسین بختیاری | تولیدکننده محتوا';
+
+                langLabel.textContent = isEn ? 'فارسی (FA)' : 'English (EN)';
+
+                document.querySelectorAll('[data-fa][data-en]').forEach(el => {
+                    el.textContent = isEn ? el.getAttribute('data-en') : el.getAttribute('data-fa');
+                });
+            }
+
+            langToggle.addEventListener('click', () => {
+                applyLanguage(currentLang === 'fa' ? 'en' : 'fa');
+            });
+        });
+    </script>
+
+</body>
+</html>
